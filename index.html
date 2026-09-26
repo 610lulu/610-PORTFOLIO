@@ -30,20 +30,20 @@
         transition: transform .22s ease;
       }
       nav[data-current-section="hero-section"] button:nth-child(1),
-      nav[data-current-section="philosophy"] button:nth-child(2),
-      nav[data-current-section="selected-works"] button:nth-child(3),
-      nav[data-current-section="gallery"] button:nth-child(4),
-      nav[data-current-section="mediums"] button:nth-child(5),
+      nav[data-current-section="selected-works"] button:nth-child(2),
+      nav[data-current-section="gallery"] button:nth-child(3),
+      nav[data-current-section="mediums"] button:nth-child(4),
+      nav[data-current-section="philosophy"] button:nth-child(5),
       nav[data-current-section="photography-project"] button:nth-child(6),
       nav[data-current-section="footer"] button:nth-child(7),
       nav button.nav-current {
         opacity: 1 !important;
       }
       nav[data-current-section="hero-section"] button:nth-child(1)::after,
-      nav[data-current-section="philosophy"] button:nth-child(2)::after,
-      nav[data-current-section="selected-works"] button:nth-child(3)::after,
-      nav[data-current-section="gallery"] button:nth-child(4)::after,
-      nav[data-current-section="mediums"] button:nth-child(5)::after,
+      nav[data-current-section="selected-works"] button:nth-child(2)::after,
+      nav[data-current-section="gallery"] button:nth-child(3)::after,
+      nav[data-current-section="mediums"] button:nth-child(4)::after,
+      nav[data-current-section="philosophy"] button:nth-child(5)::after,
       nav[data-current-section="photography-project"] button:nth-child(6)::after,
       nav[data-current-section="footer"] button:nth-child(7)::after,
       nav button.nav-current::after {
@@ -537,7 +537,7 @@
       .selected-work-card[href="./deepscape-reverie.html"] .selected-work-media img {
         object-position: 50% 46%;
       }
-      #selected-work-3 .selected-work-media img {
+      #selected-work-2 .selected-work-media img {
         object-fit: contain;
         transform: none;
       }
@@ -1064,16 +1064,16 @@
                 <img src="./images/project-love-voice-20260927.png" alt="Love Voice care companion project presentation" loading="lazy" />
               </div>
             </a>
-            <a class="selected-work-card" id="selected-work-2" href="./deepscape-reverie.html" aria-label="View Deepscape Reverie project">
-              <div class="selected-work-media">
-                <img src="./images/Deepscape Reverie封面页.jpg" alt="Dreamlike landscape from Deepscape Reverie" loading="lazy" />
-              </div>
-            </a>
-            <div class="selected-work-card selected-work-static" id="selected-work-3" role="img" aria-label="Computational Respiration project presentation">
+            <div class="selected-work-card selected-work-static" id="selected-work-2" role="img" aria-label="Computational Respiration project presentation">
               <div class="selected-work-media">
                 <img src="./images/project-computational-respiration-20260927-wide.png" alt="Computational Respiration responsive landscape project presentation" loading="lazy" />
               </div>
             </div>
+            <a class="selected-work-card" id="selected-work-3" href="./deepscape-reverie.html" aria-label="View Deepscape Reverie project">
+              <div class="selected-work-media">
+                <img src="./images/Deepscape Reverie封面页.jpg" alt="Dreamlike landscape from Deepscape Reverie" loading="lazy" />
+              </div>
+            </a>
             <div class="selected-work-card selected-work-static" id="selected-work-4" role="img" aria-label="Black River project presentation">
               <div class="selected-work-media">
                 <img src="./images/project-black-river.png?v=20260920-2" alt="Black River generative installation project presentation" loading="lazy" />
@@ -1263,10 +1263,10 @@
       (function () {
         var navigationTargets = {
           'About': 'hero-section',
-          'GitHub': 'philosophy',
           'Selected Works': 'selected-works',
           'Cooperation Projects': 'gallery',
           'Awards & Plans': 'mediums',
+          'GitHub': 'philosophy',
           'My Life': 'photography-project',
           'Contact': 'footer'
         };
@@ -1274,6 +1274,52 @@
         var indicatorFrame = 0;
         var selectedWorksProgressFrame = 0;
         var selectedWorksMenuCloseTimer = 0;
+
+        function arrangePortfolioOrder() {
+          var desiredNavigationOrder = [
+            'About',
+            'Selected Works',
+            'Cooperation Projects',
+            'Awards & Plans',
+            'GitHub',
+            'My Life',
+            'Contact'
+          ];
+          var navButtons = Array.from(document.querySelectorAll('nav button'));
+          var buttonContainer = navButtons[0] && navButtons[0].parentElement;
+          if (buttonContainer && navButtons.every(function (button) { return button.parentElement === buttonContainer; })) {
+            desiredNavigationOrder.forEach(function (label) {
+              var button = navButtons.find(function (candidate) {
+                return candidate.textContent.trim() === label;
+              });
+              if (button) buttonContainer.appendChild(button);
+            });
+          }
+
+          var root = document.getElementById('root');
+          var hero = document.getElementById('hero-section');
+          var selectedWorks = document.getElementById('selected-works');
+          var gallery = document.getElementById('gallery');
+          var mediums = document.getElementById('mediums');
+          var philosophy = document.getElementById('philosophy');
+          var photography = document.getElementById('photography-project');
+          var snapshot = document.getElementById('snapshot-gallery');
+          var footer = document.getElementById('footer');
+          var page = hero && hero.parentElement;
+          var lowerSections = mediums && mediums.parentElement;
+          if (!root || !page || !lowerSections) return;
+
+          if (selectedWorks) page.insertBefore(selectedWorks, gallery || lowerSections);
+          if (gallery && gallery.parentElement === page) page.insertBefore(gallery, lowerSections);
+          if (lowerSections.parentElement === page) page.appendChild(lowerSections);
+          if (philosophy) {
+            lowerSections.insertBefore(philosophy, photography || snapshot || footer || null);
+            if (mediums && mediums.parentElement === lowerSections) {
+              lowerSections.insertBefore(philosophy, mediums.nextSibling);
+            }
+          }
+        }
+        window.arrangePortfolioOrder = arrangePortfolioOrder;
 
         function getSelectedWorkScrollDestination(target) {
           var nav = document.querySelector('nav');
@@ -1465,6 +1511,7 @@
               node.setAttribute('href', '#selected-works');
             }
           });
+          arrangePortfolioOrder();
 
           var galleryLabel = document.querySelector('#gallery [code-path="src/sections/ImmersiveGallery.tsx:43:9"]');
           if (galleryLabel) galleryLabel.textContent = 'Cooperation Projects';
@@ -1982,6 +2029,7 @@
             root.appendChild(selectedWorksSection);
           }
           deepscapeBlock.remove();
+          if (window.arrangePortfolioOrder) window.arrangePortfolioOrder();
 
           window.requestAnimationFrame(function () {
             window.requestAnimationFrame(function () {
@@ -2048,6 +2096,7 @@
             root.appendChild(section);
           }
           block.remove();
+          if (window.arrangePortfolioOrder) window.arrangePortfolioOrder();
         }
 
         var root = document.getElementById('root');
@@ -2111,6 +2160,7 @@
           }
           startSnapshotAutoscroll(section.querySelector('.snapshot-strip'));
           block.remove();
+          if (window.arrangePortfolioOrder) window.arrangePortfolioOrder();
         }
 
         function startSnapshotAutoscroll(strip) {
