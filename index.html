@@ -1309,6 +1309,10 @@
           var lowerSections = mediums && mediums.parentElement;
           if (!root || !page || !lowerSections) return;
 
+          var pendingProjects = document.getElementById('deepscape-block');
+          if (pendingProjects && selectedWorks && pendingProjects.contains(selectedWorks)) {
+            selectedWorks = null;
+          }
           if (selectedWorks) page.insertBefore(selectedWorks, gallery || lowerSections);
           if (gallery && gallery.parentElement === page) page.insertBefore(gallery, lowerSections);
           if (lowerSections.parentElement === page) page.appendChild(lowerSections);
@@ -2009,8 +2013,8 @@
           var deepscapeBlock = document.getElementById('deepscape-block');
           if (!root || !deepscapeBlock) return;
 
-          var selectedWorksSection = deepscapeBlock.querySelector('#selected-works');
-          var projectNetworkSection = deepscapeBlock.querySelector('#github-network');
+          var selectedWorksSection = document.getElementById('selected-works');
+          var projectNetworkSection = document.getElementById('github-network');
           if (!selectedWorksSection) return;
 
           // 保留 Motivation 左侧内容，用 GitHub 项目图谱替换右侧滚动文字。
