@@ -230,15 +230,16 @@
         background: #050505;
       }
       .about-statement p {
-        width: 100%;
-        max-width: 1320px;
+        width: min(920px, 64vw);
+        max-width: none;
         margin: 0 auto;
-        color: rgba(255, 255, 255, .78);
-        font-family: Georgia, "Times New Roman", serif;
-        font-size: clamp(24px, 2vw, 36px);
-        font-weight: 400;
-        line-height: 1.65;
-        letter-spacing: -.01em;
+        color: rgba(237, 232, 228, .75);
+        font-family: "Noto Serif SC", Georgia, serif;
+        font-size: clamp(15px, 1.15vw, 18px);
+        font-weight: 300;
+        line-height: 2;
+        letter-spacing: .02em;
+        transform: translateX(-7vw);
       }
       img[src*="610.jpg"] {
         filter: none !important;
@@ -266,8 +267,10 @@
           padding: 88px 8vw 72px;
         }
         .about-statement p {
-          font-size: clamp(21px, 6vw, 30px);
-          line-height: 1.55;
+          width: 84vw;
+          font-size: 13px;
+          line-height: 1.62;
+          transform: none;
         }
       }
       /* Cooperation Projects follows the same overview-card rhythm as Selected Works. */
