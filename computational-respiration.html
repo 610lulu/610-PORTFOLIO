@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Computational Respiration — experience visualization by Lu." />
+    <title>Computational Respiration — Lu Portfolio</title>
+    <link rel="stylesheet" href="./fonts/local-fonts.css" />
+    <link rel="stylesheet" href="./project-detail.css" />
+    <style>
+      .computational-respiration-page { padding: 28px 3vw 48px; }
+      .computational-respiration-page .project-shell { max-width: none; }
+      .computational-respiration-page .project-back { margin-bottom: 24px; }
+      .presentation-pages { display: grid; gap: 16px; }
+      .presentation-page { display: block; }
+      .presentation-page img { display: block; width: 100%; height: auto; }
+      .presentation-page:focus-visible { outline: 2px solid #30b0d0; outline-offset: 4px; }
+      @media (max-width: 720px) {
+        .computational-respiration-page { padding: 20px 12px 32px; }
+        .presentation-pages { gap: 10px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="project-page computational-respiration-page">
+      <article class="project-shell" aria-label="Computational Respiration project presentation">
+        <a class="project-back" href="./index.html#selected-work-2">Back to Selected Works</a>
+        <div class="presentation-pages" aria-label="Computational Respiration experience visualization">
+          <a class="presentation-page" href="./images/computational-respiration-experience-visualization.png" target="_blank" rel="noopener" aria-label="Open Computational Respiration experience visualization at full size">
+            <img src="./images/computational-respiration-experience-visualization.png" width="2160" height="780" alt="Computational Respiration experience visualization showing low computation, human reveal, and high computation states" fetchpriority="high" />
+          </a>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>
