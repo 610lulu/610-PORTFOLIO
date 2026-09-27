@@ -218,6 +218,28 @@
       #hero-section img[code-path="src/sections/HeroField.tsx:77:15"] {
         filter: none !important;
       }
+      #hero-section > .about-statement {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        width: 100%;
+        min-height: 100vh;
+        align-items: center;
+        box-sizing: border-box;
+        padding: clamp(96px, 14vh, 156px) clamp(36px, 5vw, 96px);
+        background: #050505;
+      }
+      .about-statement p {
+        width: 100%;
+        max-width: 1320px;
+        margin: 0 auto;
+        color: rgba(255, 255, 255, .78);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(24px, 2vw, 36px);
+        font-weight: 400;
+        line-height: 1.65;
+        letter-spacing: -.01em;
+      }
       img[src*="610.jpg"] {
         filter: none !important;
       }
@@ -238,6 +260,14 @@
         }
         #hero-section [code-path="src/sections/HeroField.tsx:45:11"] {
           font-size: clamp(30px, 8.2vw, 46px) !important;
+        }
+        #hero-section > .about-statement {
+          min-height: 72vh;
+          padding: 88px 8vw 72px;
+        }
+        .about-statement p {
+          font-size: clamp(21px, 6vw, 30px);
+          line-height: 1.55;
         }
       }
       /* Cooperation Projects follows the same overview-card rhythm as Selected Works. */
@@ -1351,6 +1381,19 @@
           window.clearTimeout(portfolioOrderTimer);
           portfolioOrderTimer = window.setTimeout(arrangePortfolioOrder, 350);
         }
+        function ensureAboutStatement() {
+          var hero = document.getElementById('hero-section');
+          if (!hero || hero.querySelector('.about-statement')) return;
+
+          var statement = document.createElement('div');
+          statement.className = 'about-statement';
+          statement.setAttribute('aria-label', 'About my design practice');
+
+          var copy = document.createElement('p');
+          copy.textContent = 'With a strong interest in product-service systems and digital interaction, my work explores how research, strategy, and prototyping can turn complex user needs into clear, meaningful experiences. From spatial thinking to digital interaction, I design experiences that connect people, services, and emerging technologies.';
+          statement.appendChild(copy);
+          hero.appendChild(statement);
+        }
         window.arrangePortfolioOrder = arrangePortfolioOrder;
         window.schedulePortfolioOrder = schedulePortfolioOrder;
 
@@ -1708,6 +1751,7 @@
         }
 
         pluralizeSectionLabels();
+        ensureAboutStatement();
         schedulePortfolioOrder();
         ensureSelectedWorksSubnav();
         ensureSelectedWorksProgress();
@@ -1835,6 +1879,7 @@
         var navigationObserver = new MutationObserver(function () {
           if (!document.querySelector('nav button')) return;
           pluralizeSectionLabels();
+          ensureAboutStatement();
           schedulePortfolioOrder();
           ensureSelectedWorksSubnav();
           ensureSelectedWorksProgress();
@@ -1843,6 +1888,7 @@
           navigationObserver.disconnect();
         });
         navigationObserver.observe(document.body, { childList: true, subtree: true });
+        window.addEventListener('load', ensureAboutStatement);
       })();
     </script>
 
