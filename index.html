@@ -30,9 +30,9 @@
         transition: transform .22s ease;
       }
       nav[data-current-section="hero-section"] button:nth-child(1),
-      nav[data-current-section="selected-works"] button:nth-child(2),
-      nav[data-current-section="gallery"] button:nth-child(3),
-      nav[data-current-section="mediums"] button:nth-child(4),
+      nav[data-current-section="mediums"] button:nth-child(2),
+      nav[data-current-section="selected-works"] button:nth-child(3),
+      nav[data-current-section="gallery"] button:nth-child(4),
       nav[data-current-section="philosophy"] button:nth-child(5),
       nav[data-current-section="photography-project"] button:nth-child(6),
       nav[data-current-section="footer"] button:nth-child(7),
@@ -40,9 +40,9 @@
         opacity: 1 !important;
       }
       nav[data-current-section="hero-section"] button:nth-child(1)::after,
-      nav[data-current-section="selected-works"] button:nth-child(2)::after,
-      nav[data-current-section="gallery"] button:nth-child(3)::after,
-      nav[data-current-section="mediums"] button:nth-child(4)::after,
+      nav[data-current-section="mediums"] button:nth-child(2)::after,
+      nav[data-current-section="selected-works"] button:nth-child(3)::after,
+      nav[data-current-section="gallery"] button:nth-child(4)::after,
       nav[data-current-section="philosophy"] button:nth-child(5)::after,
       nav[data-current-section="photography-project"] button:nth-child(6)::after,
       nav[data-current-section="footer"] button:nth-child(7)::after,
@@ -1263,9 +1263,9 @@
       (function () {
         var navigationTargets = {
           'About': 'hero-section',
+          'Awards & Plans': 'mediums',
           'Selected Works': 'selected-works',
           'Cooperation Projects': 'gallery',
-          'Awards & Plans': 'mediums',
           'GitHub': 'philosophy',
           'My Life': 'photography-project',
           'Contact': 'footer'
@@ -1274,13 +1274,14 @@
         var indicatorFrame = 0;
         var selectedWorksProgressFrame = 0;
         var selectedWorksMenuCloseTimer = 0;
+        var portfolioOrderTimer = 0;
 
         function arrangePortfolioOrder() {
           var desiredNavigationOrder = [
             'About',
+            'Awards & Plans',
             'Selected Works',
             'Cooperation Projects',
-            'Awards & Plans',
             'GitHub',
             'My Life',
             'Contact'
@@ -1288,12 +1289,17 @@
           var navButtons = Array.from(document.querySelectorAll('nav button'));
           var buttonContainer = navButtons[0] && navButtons[0].parentElement;
           if (buttonContainer && navButtons.every(function (button) { return button.parentElement === buttonContainer; })) {
-            desiredNavigationOrder.forEach(function (label) {
-              var button = navButtons.find(function (candidate) {
-                return candidate.textContent.trim() === label;
-              });
-              if (button) buttonContainer.appendChild(button);
+            var currentNavigationOrder = navButtons.map(function (button) {
+              return button.textContent.trim();
             });
+            if (currentNavigationOrder.join('|') !== desiredNavigationOrder.join('|')) {
+              desiredNavigationOrder.forEach(function (label) {
+                var button = navButtons.find(function (candidate) {
+                  return candidate.textContent.trim() === label;
+                });
+                if (button) buttonContainer.appendChild(button);
+              });
+            }
           }
 
           var root = document.getElementById('root');
@@ -1306,24 +1312,40 @@
           var snapshot = document.getElementById('snapshot-gallery');
           var footer = document.getElementById('footer');
           var page = hero && hero.parentElement;
-          var lowerSections = mediums && mediums.parentElement;
-          if (!root || !page || !lowerSections) return;
+          if (!root || !page || !hero || !mediums || !selectedWorks || !gallery || !philosophy
+            || !photography || !snapshot || !footer) return;
 
-          var pendingProjects = document.getElementById('deepscape-block');
-          if (pendingProjects && selectedWorks && pendingProjects.contains(selectedWorks)) {
-            selectedWorks = null;
-          }
-          if (selectedWorks) page.insertBefore(selectedWorks, gallery || lowerSections);
-          if (gallery && gallery.parentElement === page) page.insertBefore(gallery, lowerSections);
-          if (lowerSections.parentElement === page) page.appendChild(lowerSections);
-          if (philosophy) {
-            lowerSections.insertBefore(philosophy, photography || snapshot || footer || null);
-            if (mediums && mediums.parentElement === lowerSections) {
-              lowerSections.insertBefore(philosophy, mediums.nextSibling);
+          var orderedSections = [
+            hero,
+            mediums,
+            selectedWorks,
+            gallery,
+            philosophy,
+            photography,
+            snapshot,
+            footer
+          ];
+          orderedSections.forEach(function (section, index) {
+            var previous = orderedSections[index - 1];
+            if (index === 0) return;
+            if (section.parentElement !== page || previous.nextSibling !== section) {
+              page.insertBefore(section, previous.nextSibling);
             }
+          });
+
+          var projectNetwork = document.getElementById('github-network');
+          var philosophyVisual = philosophy && philosophy.querySelector('[code-path="src/sections/PhilosophyCarousel.tsx:194:9"]');
+          var networkTarget = philosophyVisual || philosophy;
+          if (projectNetwork && networkTarget && projectNetwork.parentElement !== networkTarget) {
+            networkTarget.appendChild(projectNetwork);
           }
         }
+        function schedulePortfolioOrder() {
+          window.clearTimeout(portfolioOrderTimer);
+          portfolioOrderTimer = window.setTimeout(arrangePortfolioOrder, 350);
+        }
         window.arrangePortfolioOrder = arrangePortfolioOrder;
+        window.schedulePortfolioOrder = schedulePortfolioOrder;
 
         function getSelectedWorkScrollDestination(target) {
           var nav = document.querySelector('nav');
@@ -1515,8 +1537,6 @@
               node.setAttribute('href', '#selected-works');
             }
           });
-          arrangePortfolioOrder();
-
           var galleryLabel = document.querySelector('#gallery [code-path="src/sections/ImmersiveGallery.tsx:43:9"]');
           if (galleryLabel) galleryLabel.textContent = 'Cooperation Projects';
 
@@ -1681,6 +1701,7 @@
         }
 
         pluralizeSectionLabels();
+        schedulePortfolioOrder();
         ensureSelectedWorksSubnav();
         ensureSelectedWorksProgress();
         var sectionLabelObserver = new MutationObserver(function () {
@@ -1807,6 +1828,7 @@
         var navigationObserver = new MutationObserver(function () {
           if (!document.querySelector('nav button')) return;
           pluralizeSectionLabels();
+          schedulePortfolioOrder();
           ensureSelectedWorksSubnav();
           ensureSelectedWorksProgress();
           scheduleNavigationIndicator();
@@ -2033,7 +2055,7 @@
             root.appendChild(selectedWorksSection);
           }
           deepscapeBlock.remove();
-          if (window.arrangePortfolioOrder) window.arrangePortfolioOrder();
+          if (window.schedulePortfolioOrder) window.schedulePortfolioOrder();
 
           window.requestAnimationFrame(function () {
             window.requestAnimationFrame(function () {
@@ -2100,7 +2122,7 @@
             root.appendChild(section);
           }
           block.remove();
-          if (window.arrangePortfolioOrder) window.arrangePortfolioOrder();
+          if (window.schedulePortfolioOrder) window.schedulePortfolioOrder();
         }
 
         var root = document.getElementById('root');
@@ -2164,7 +2186,7 @@
           }
           startSnapshotAutoscroll(section.querySelector('.snapshot-strip'));
           block.remove();
-          if (window.arrangePortfolioOrder) window.arrangePortfolioOrder();
+          if (window.schedulePortfolioOrder) window.schedulePortfolioOrder();
         }
 
         function startSnapshotAutoscroll(strip) {
