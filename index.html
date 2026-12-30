@@ -49,175 +49,6 @@
       nav button.nav-current::after {
         transform: scaleX(1);
       }
-      .selected-works-subnav {
-        position: fixed;
-        top: var(--selected-works-menu-top, 68px);
-        left: var(--selected-works-menu-left, 50%);
-        z-index: 140;
-        display: flex;
-        align-items: center;
-        gap: 4px;
-        padding: 6px;
-        border: 1px solid rgba(255,255,255,.16);
-        border-radius: 999px;
-        background: rgba(5,10,15,.88);
-        box-shadow: 0 14px 34px rgba(0,0,0,.3);
-        opacity: 0;
-        visibility: hidden;
-        transform: translate(-50%, -6px);
-        transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-      }
-      .selected-works-subnav.is-open {
-        opacity: 1;
-        visibility: visible;
-        transform: translate(-50%, 0);
-      }
-      .selected-works-subnav a {
-        display: grid;
-        place-items: center;
-        width: 30px;
-        height: 30px;
-        border-radius: 50%;
-        color: rgba(255,255,255,.68);
-        font-family: "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
-        font-size: 11px;
-        font-weight: 500;
-        line-height: 1;
-        text-decoration: none;
-        transition: color .18s ease, background-color .18s ease;
-      }
-      .selected-works-subnav a:hover,
-      .selected-works-subnav a:focus-visible {
-        outline: none;
-        color: #fff;
-        background: rgba(48,176,208,.3);
-      }
-      .selected-works-progress {
-        position: fixed;
-        top: 50%;
-        right: clamp(22px, 3vw, 52px);
-        z-index: 130;
-        display: grid;
-        gap: 14px;
-        padding: 14px 10px;
-        border: 1px solid rgba(255,255,255,.12);
-        border-radius: 999px;
-        background: rgba(5,10,15,.58);
-        box-shadow: 0 18px 40px rgba(0,0,0,.24);
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(-50%) translateX(10px);
-        transition: opacity .24s ease, transform .24s ease, visibility .24s ease;
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-      }
-      .selected-works-progress.is-visible {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(-50%) translateX(0);
-      }
-      .selected-works-progress a {
-        position: relative;
-        display: grid;
-        place-items: center;
-        width: 30px;
-        height: 30px;
-        border-radius: 50%;
-        color: rgba(237,232,228,.42);
-        font-family: "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
-        font-size: 10px;
-        font-weight: 500;
-        line-height: 1;
-        letter-spacing: .08em;
-        text-decoration: none;
-        transition: color .22s ease, background-color .22s ease, box-shadow .22s ease;
-      }
-      .selected-works-progress a::before {
-        content: "";
-        position: absolute;
-        left: -9px;
-        width: 4px;
-        height: 4px;
-        border-radius: 50%;
-        background: rgba(237,232,228,.28);
-        transition: background .22s ease, box-shadow .22s ease, transform .22s ease;
-      }
-      .selected-works-progress a:hover,
-      .selected-works-progress a:focus-visible,
-      .selected-works-progress a.is-active {
-        outline: none;
-        color: #fff;
-        background: rgba(48,176,208,.18);
-      }
-      .selected-works-progress a.is-active {
-        box-shadow: inset 0 0 0 1px rgba(48,176,208,.34);
-      }
-      .selected-works-progress a.is-active::before {
-        background: #30b0d0;
-        box-shadow: 0 0 14px rgba(48,176,208,.7);
-        transform: scale(1.35);
-      }
-      @media (max-width: 860px) {
-        .selected-works-progress {
-          top: auto;
-          right: 50%;
-          bottom: 22px;
-          grid-auto-flow: column;
-          transform: translateX(50%) translateY(10px);
-        }
-        .selected-works-progress.is-visible {
-          transform: translateX(50%) translateY(0);
-        }
-        .selected-works-progress a::before {
-          top: -8px;
-          left: 50%;
-          transform: translateX(-50%);
-        }
-        .selected-works-progress a.is-active::before {
-          transform: translateX(-50%) scale(1.35);
-        }
-      }
-      #hero-section [code-path="src/sections/HeroField.tsx:129:11"],
-      #hero-section [code-path="src/sections/HeroField.tsx:152:13"] {
-        display: none !important;
-      }
-      #hero-section [code-path="src/sections/HeroField.tsx:24:7"] {
-        grid-template-columns: 1fr !important;
-      }
-      #hero-section [code-path="src/sections/HeroField.tsx:36:9"] {
-        align-items: center !important;
-      }
-      #hero-section [code-path="src/sections/HeroField.tsx:45:11"] {
-        font-size: clamp(42px, 5.2vw, 84px) !important;
-        text-align: center !important;
-        white-space: nowrap;
-      }
-      #hero-section [code-path="src/sections/HeroField.tsx:45:11"] > span {
-        display: inline !important;
-      }
-      #hero-section [code-path="src/sections/HeroField.tsx:102:9"] {
-        position: absolute !important;
-        right: 6vw;
-        bottom: 10vh;
-        left: 6vw;
-        align-items: center !important;
-        justify-content: center !important;
-        box-sizing: border-box;
-        max-width: none !important;
-        padding-bottom: 0;
-        text-align: center !important;
-      }
-      #hero-section [code-path="src/sections/HeroField.tsx:113:13"] {
-        margin-bottom: 0 !important;
-        margin-left: 0 !important;
-        width: 100%;
-        text-align: center !important;
-      }
-      #hero-section img[code-path="src/sections/HeroField.tsx:77:15"] {
-        filter: none !important;
-      }
       #hero-section > .about-statement {
         position: relative;
         z-index: 2;
@@ -241,9 +72,6 @@
         letter-spacing: .02em;
         transform: translateX(-7vw);
       }
-      img[src*="610.jpg"] {
-        filter: none !important;
-      }
       @media (max-width: 767px) {
         nav button {
           margin: -10px -7px !important;
@@ -252,15 +80,6 @@
         nav button::after {
           right: 7px;
           left: 7px;
-        }
-        #hero-section [code-path="src/sections/HeroField.tsx:102:9"] {
-          right: 8vw;
-          bottom: 8vh;
-          left: 8vw;
-          min-height: 0;
-        }
-        #hero-section [code-path="src/sections/HeroField.tsx:45:11"] {
-          font-size: clamp(30px, 8.2vw, 46px) !important;
         }
         #hero-section > .about-statement {
           min-height: 72vh;
@@ -333,9 +152,6 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-      }
-      .cooperation-project-placeholder.has-project-image .selected-work-placeholder-number {
-        display: none;
       }
       #gallery [code-path="src/sections/ImmersiveGallery.tsx:99:17"]::before {
         color: rgba(255,255,255,.12);
@@ -478,7 +294,6 @@
         background: #05080a;
         color: #fff;
       }
-      #hero-section::before,
       #footer > footer::before {
         position: absolute;
         top: clamp(44px, 6vh, 72px);
@@ -494,9 +309,6 @@
         color: rgba(237, 232, 228, .35);
         text-transform: uppercase;
         pointer-events: none;
-      }
-      #hero-section::before {
-        content: none;
       }
       #philosophy [code-path="src/sections/PhilosophyCarousel.tsx:200:11"] {
         display: none !important;
@@ -577,10 +389,6 @@
       .selected-work-card[href="./deepscape-reverie.html"] .selected-work-media img {
         object-position: 50% 46%;
       }
-      #selected-work-2 .selected-work-media img {
-        object-fit: contain;
-        transform: none;
-      }
       .selected-work-media::after {
         content: "View project  ↗";
         position: absolute;
@@ -634,14 +442,6 @@
       }
       .selected-work-placeholder .selected-work-media::after {
         display: none;
-      }
-      .selected-work-placeholder-number {
-        color: rgba(255,255,255,.12);
-        font-family: "Noto Serif SC", serif;
-        font-size: clamp(64px, 10vw, 148px);
-        font-weight: 300;
-        line-height: 1;
-        letter-spacing: .08em;
       }
       .selected-work-meta {
         display: grid;
@@ -1099,26 +899,11 @@
       <section id="selected-works" aria-label="Selected Works">
         <div class="selected-works-shell">
           <div class="selected-works-grid">
-            <a class="selected-work-card" id="selected-work-1" href="./smart-care.html" aria-label="View Love Voice project">
-              <div class="selected-work-media">
-                <img src="./images/project-love-voice-20260927.png" alt="Love Voice care companion project presentation" loading="lazy" />
-              </div>
-            </a>
-            <a class="selected-work-card" id="selected-work-2" href="./computational-respiration.html" aria-label="View Computational Respiration project">
-              <div class="selected-work-media">
-                <img src="./images/project-computational-respiration-20260927-wide.png" alt="Computational Respiration responsive landscape project presentation" loading="lazy" />
-              </div>
-            </a>
             <a class="selected-work-card" id="selected-work-3" href="./deepscape-reverie.html" aria-label="View Deepscape Reverie project">
               <div class="selected-work-media">
                 <img src="./images/Deepscape Reverie封面页.jpg" alt="Dreamlike landscape from Deepscape Reverie" loading="lazy" />
               </div>
             </a>
-            <div class="selected-work-card selected-work-static" id="selected-work-4" role="img" aria-label="Black River project presentation">
-              <div class="selected-work-media">
-                <img src="./images/project-black-river.png?v=20260920-2" alt="Black River generative installation project presentation" loading="lazy" />
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -1312,8 +1097,6 @@
         };
         var navigationLabels = Object.keys(navigationTargets);
         var indicatorFrame = 0;
-        var selectedWorksProgressFrame = 0;
-        var selectedWorksMenuCloseTimer = 0;
         var portfolioOrderTimer = 0;
 
         function arrangePortfolioOrder() {
@@ -1379,7 +1162,15 @@
           if (projectNetwork && networkTarget && projectNetwork.parentElement !== networkTarget) {
             networkTarget.appendChild(projectNetwork);
           }
+          alignSelectedWorks();
         }
+        function alignSelectedWorks() {
+          // Restore detail-page links only after the sections are in their final order.
+          if (!/^#selected-work(?:s|-[1-4])$/.test(window.location.hash)) return;
+          var section = document.getElementById('selected-works');
+          if (section) alignNavigationTarget(section, document.querySelector('nav'));
+        }
+        window.addEventListener('hashchange', alignSelectedWorks);
         function schedulePortfolioOrder() {
           window.clearTimeout(portfolioOrderTimer);
           portfolioOrderTimer = window.setTimeout(arrangePortfolioOrder, 350);
@@ -1395,190 +1186,12 @@
           var copy = document.createElement('p');
           copy.textContent = 'With a strong interest in product-service systems and digital interaction, my work explores how research, strategy, and prototyping can turn complex user needs into clear, meaningful experiences. From spatial thinking to digital interaction, I design experiences that connect people, services, and emerging technologies.';
           statement.appendChild(copy);
-          hero.appendChild(statement);
+          hero.replaceChildren(statement);
         }
         window.arrangePortfolioOrder = arrangePortfolioOrder;
         window.schedulePortfolioOrder = schedulePortfolioOrder;
 
-        function getSelectedWorkScrollDestination(target) {
-          var nav = document.querySelector('nav');
-          var navHeight = nav ? nav.getBoundingClientRect().height : 72;
-          var projectOffset = target.id === 'selected-work-1'
-            ? Math.min(window.innerHeight * 0.12, 96)
-            : 28;
-          return Math.max(0, target.getBoundingClientRect().top + window.scrollY - navHeight - projectOffset);
-        }
-
-        function ensureSelectedWorksSubnav() {
-          var trigger = Array.from(document.querySelectorAll('nav button')).find(function (button) {
-            return button.textContent.trim() === 'Selected Works';
-          });
-          if (!trigger) return;
-
-          var menu = document.getElementById('selected-works-subnav');
-          if (!menu) {
-            menu = document.createElement('div');
-            menu.id = 'selected-works-subnav';
-            menu.className = 'selected-works-subnav';
-            menu.setAttribute('role', 'navigation');
-            menu.setAttribute('aria-label', 'Selected Works projects');
-
-            ['1', '2', '3', '4'].forEach(function (number) {
-              var link = document.createElement('a');
-              link.href = '#selected-work-' + number;
-              link.textContent = number;
-              link.setAttribute('aria-label', 'Go to selected work ' + number);
-              menu.appendChild(link);
-            });
-            document.body.appendChild(menu);
-          }
-
-          trigger.classList.add('selected-works-nav-trigger');
-          trigger.setAttribute('aria-haspopup', 'true');
-          trigger.setAttribute('aria-controls', menu.id);
-          trigger.setAttribute('aria-expanded', menu.classList.contains('is-open') ? 'true' : 'false');
-
-          function positionMenu() {
-            var rect = trigger.getBoundingClientRect();
-            var menuHalfWidth = (menu.offsetWidth || 142) / 2;
-            var menuCenter = rect.left + rect.width / 2;
-            menuCenter = Math.max(menuHalfWidth + 8, Math.min(window.innerWidth - menuHalfWidth - 8, menuCenter));
-            menu.style.setProperty('--selected-works-menu-top', Math.round(rect.bottom + 8) + 'px');
-            menu.style.setProperty('--selected-works-menu-left', Math.round(menuCenter) + 'px');
-          }
-
-          function openMenu() {
-            window.clearTimeout(selectedWorksMenuCloseTimer);
-            positionMenu();
-            menu.classList.add('is-open');
-            trigger.setAttribute('aria-expanded', 'true');
-          }
-
-          function scheduleCloseMenu() {
-            window.clearTimeout(selectedWorksMenuCloseTimer);
-            selectedWorksMenuCloseTimer = window.setTimeout(function () {
-              menu.classList.remove('is-open');
-              trigger.setAttribute('aria-expanded', 'false');
-            }, 140);
-          }
-
-          if (!trigger.dataset.selectedWorksMenuBound) {
-            trigger.dataset.selectedWorksMenuBound = 'true';
-            trigger.addEventListener('mouseenter', openMenu);
-            trigger.addEventListener('mouseleave', scheduleCloseMenu);
-            trigger.addEventListener('focus', openMenu);
-            trigger.addEventListener('blur', scheduleCloseMenu);
-          }
-
-          if (!menu.dataset.selectedWorksMenuBound) {
-            menu.dataset.selectedWorksMenuBound = 'true';
-            menu.addEventListener('mouseenter', openMenu);
-            menu.addEventListener('mouseleave', scheduleCloseMenu);
-            menu.addEventListener('focusin', openMenu);
-            menu.addEventListener('focusout', scheduleCloseMenu);
-            menu.addEventListener('click', function (event) {
-              var link = event.target.closest && event.target.closest('a');
-              if (!link) return;
-              var target = document.querySelector(link.getAttribute('href'));
-              if (!target) return;
-
-              event.preventDefault();
-              var destination = getSelectedWorkScrollDestination(target);
-              menu.classList.remove('is-open');
-              trigger.setAttribute('aria-expanded', 'false');
-              setCurrentNavigation('Selected Works');
-              window.history.replaceState(null, '', link.getAttribute('href'));
-              window.scrollTo({ top: destination, behavior: 'smooth' });
-            });
-            window.addEventListener('resize', function () {
-              if (menu.classList.contains('is-open')) positionMenu();
-            }, { passive: true });
-          }
-        }
-
-        function ensureSelectedWorksProgress() {
-          var progress = document.getElementById('selected-works-progress');
-          if (!progress) {
-            progress = document.createElement('nav');
-            progress.id = 'selected-works-progress';
-            progress.className = 'selected-works-progress';
-            progress.setAttribute('aria-label', 'Selected Works position');
-
-            ['1', '2', '3', '4'].forEach(function (number) {
-              var link = document.createElement('a');
-              link.href = '#selected-work-' + number;
-              link.textContent = '0' + number;
-              link.setAttribute('aria-label', 'Go to selected work ' + number);
-              progress.appendChild(link);
-            });
-            document.body.appendChild(progress);
-          }
-
-          if (!progress.dataset.selectedWorksProgressBound) {
-            progress.dataset.selectedWorksProgressBound = 'true';
-            progress.addEventListener('click', function (event) {
-              var link = event.target.closest && event.target.closest('a');
-              if (!link) return;
-              var target = document.querySelector(link.getAttribute('href'));
-              if (!target) return;
-
-              event.preventDefault();
-              setCurrentNavigation('Selected Works');
-              window.history.replaceState(null, '', link.getAttribute('href'));
-              window.scrollTo({ top: getSelectedWorkScrollDestination(target), behavior: 'smooth' });
-            });
-          }
-
-          updateSelectedWorksProgress();
-        }
-
-        function updateSelectedWorksProgress() {
-          selectedWorksProgressFrame = 0;
-
-          var section = document.getElementById('selected-works');
-          var progress = document.getElementById('selected-works-progress');
-          if (!section || !progress) return;
-
-          var sectionRect = section.getBoundingClientRect();
-          var isVisible = sectionRect.bottom > window.innerHeight * 0.18 && sectionRect.top < window.innerHeight * 0.82;
-          progress.classList.toggle('is-visible', isVisible);
-          progress.setAttribute('aria-hidden', isVisible ? 'false' : 'true');
-
-          var marker = window.innerHeight * 0.48;
-          var active = null;
-          var bestDistance = Infinity;
-          Array.prototype.slice.call(section.querySelectorAll('.selected-work-card[id^="selected-work-"]')).forEach(function (card) {
-            var rect = card.getBoundingClientRect();
-            var distance = Math.abs(rect.top + rect.height / 2 - marker);
-            if (distance < bestDistance) {
-              bestDistance = distance;
-              active = card.id;
-            }
-          });
-
-          progress.querySelectorAll('a').forEach(function (link) {
-            var isActive = active && link.getAttribute('href') === '#' + active;
-            link.classList.toggle('is-active', isActive);
-            if (isActive) {
-              link.setAttribute('aria-current', 'location');
-            } else {
-              link.removeAttribute('aria-current');
-            }
-          });
-        }
-
-        function scheduleSelectedWorksProgress() {
-          if (!selectedWorksProgressFrame) {
-            selectedWorksProgressFrame = window.requestAnimationFrame(updateSelectedWorksProgress);
-          }
-        }
-
         function pluralizeSectionLabels() {
-          var heroTitleLines = document.querySelectorAll('#hero-section h2 span');
-          if (heroTitleLines.length >= 2) {
-            heroTitleLines[0].textContent = 'Lu';
-            heroTitleLines[1].textContent = ' Yilin';
-          }
           document.title = 'Lu Portfolio — Lu Yilin';
 
           document.querySelectorAll('nav button, #gallery h2, footer a, footer span, footer p').forEach(function (node) {
@@ -1599,82 +1212,69 @@
           var galleryGrid = document.querySelector('#gallery [code-path="src/sections/ImmersiveGallery.tsx:73:7"]');
           if (galleryGrid && !galleryGrid.dataset.cooperationPlaceholdersReady) {
             var cooperationProjects = [
-              'Black River',
-              'Lantern Lights on the Qinhuai River',
-              'NOMAD',
-              'Temporary Building',
-              'Startup Town',
-              'Flower Navigation'
-            ];
-            var cooperationProjectImages = {
-              0: {
+              {
+                title: 'Black River',
                 src: './images/cooperation-black-river.png',
                 alt: 'Black River technical development and system architecture'
               },
-              1: {
-                src: './images/cooperation-deepscape-reverie.png',
-                alt: 'Deepscape Reverie project overview and visual scenes',
-                href: 'https://www.youtube.com/watch?v=QBhg1cbaXtY'
-              },
-              2: {
-                src: './images/cooperation-nomad.png',
-                alt: 'NOMAD last-mile airport companion product overview'
-              },
-              3: {
-                src: './images/cooperation-temporary-building.png',
-                alt: 'Temporary Building parametric design and effect simulation'
-              },
-              4: {
+              {
+                title: 'Startup Town',
                 src: './images/cooperation-startup-town.png',
                 alt: 'Startup Town gamified science park community service design'
               },
-              5: {
+              {
+                title: 'NOMAD',
+                src: './images/cooperation-nomad.png',
+                alt: 'NOMAD last-mile airport companion product overview'
+              },
+              {
+                title: 'Temporary Building',
+                src: './images/cooperation-temporary-building.png',
+                alt: 'Temporary Building parametric design and effect simulation'
+              },
+              {
+                title: 'Lantern Lights on the Qinhuai River',
+                src: './images/cooperation-deepscape-reverie.png',
+                alt: 'Lantern Lights on the Qinhuai River video storyboard and scenes',
+                href: 'https://www.youtube.com/watch?v=QBhg1cbaXtY'
+              },
+              {
+                title: 'Flower Navigation',
                 src: './images/cooperation-flower-navigation.png',
                 alt: 'Flower Navigation route memory and landmark analysis'
               }
-            };
+            ];
 
             galleryGrid.replaceChildren();
-            cooperationProjects.forEach(function (projectTitle, index) {
-              var projectNumber = String(index + 1).padStart(2, '0');
+            cooperationProjects.forEach(function (project) {
               var placeholder = document.createElement('article');
-              placeholder.className = 'selected-work-card selected-work-placeholder cooperation-project-placeholder';
-              placeholder.setAttribute('aria-label', projectNumber + '. ' + projectTitle + ' placeholder');
+              placeholder.className = 'selected-work-card selected-work-placeholder cooperation-project-placeholder has-project-image';
+              placeholder.setAttribute('aria-label', project.title);
 
               var placeholderMedia = document.createElement('div');
               placeholderMedia.className = 'selected-work-media';
-              var placeholderNumber = document.createElement('span');
-              placeholderNumber.className = 'selected-work-placeholder-number';
-              placeholderNumber.textContent = projectNumber;
-              placeholderNumber.setAttribute('aria-hidden', 'true');
-
-              var projectImageConfig = cooperationProjectImages[index];
-              if (projectImageConfig) {
-                placeholder.classList.add('has-project-image');
-                var projectImage = document.createElement('img');
-                projectImage.src = projectImageConfig.src;
-                projectImage.alt = projectImageConfig.alt;
-                projectImage.loading = 'lazy';
-                placeholderMedia.appendChild(projectImage);
-                if (projectImageConfig.href) {
-                  var projectLink = document.createElement('a');
-                  projectLink.className = 'cooperation-project-link';
-                  projectLink.href = projectImageConfig.href;
-                  projectLink.target = '_blank';
-                  projectLink.rel = 'noopener noreferrer';
-                  projectLink.setAttribute('aria-label', 'Open ' + projectTitle + ' video');
-                  projectLink.textContent = '↗';
-                  placeholderMedia.appendChild(projectLink);
-                }
+              var projectImage = document.createElement('img');
+              projectImage.src = project.src;
+              projectImage.alt = project.alt;
+              projectImage.loading = 'lazy';
+              placeholderMedia.appendChild(projectImage);
+              if (project.href) {
+                var projectLink = document.createElement('a');
+                projectLink.className = 'cooperation-project-link';
+                projectLink.href = project.href;
+                projectLink.target = '_blank';
+                projectLink.rel = 'noopener noreferrer';
+                projectLink.setAttribute('aria-label', 'Open ' + project.title + ' video');
+                projectLink.textContent = '↗';
+                placeholderMedia.appendChild(projectLink);
               }
 
               var projectMeta = document.createElement('div');
               projectMeta.className = 'selected-work-meta';
               var title = document.createElement('h3');
               title.className = 'selected-work-title';
-              title.textContent = projectTitle;
+              title.textContent = project.title;
 
-              placeholderMedia.appendChild(placeholderNumber);
               projectMeta.appendChild(title);
               placeholder.appendChild(placeholderMedia);
               placeholder.appendChild(projectMeta);
@@ -1756,8 +1356,6 @@
         pluralizeSectionLabels();
         ensureAboutStatement();
         schedulePortfolioOrder();
-        ensureSelectedWorksSubnav();
-        ensureSelectedWorksProgress();
         var sectionLabelObserver = new MutationObserver(function () {
           sectionLabelObserver.disconnect();
           pluralizeSectionLabels();
@@ -1866,28 +1464,16 @@
           }, 160);
         }, true);
 
-        window.addEventListener('scroll', function () {
-          scheduleNavigationIndicator();
-          scheduleSelectedWorksProgress();
-        }, { passive: true });
-        window.addEventListener('resize', function () {
-          scheduleNavigationIndicator();
-          scheduleSelectedWorksProgress();
-        }, { passive: true });
-        window.addEventListener('load', function () {
-          scheduleNavigationIndicator();
-          scheduleSelectedWorksProgress();
-        });
+        window.addEventListener('scroll', scheduleNavigationIndicator, { passive: true });
+        window.addEventListener('resize', scheduleNavigationIndicator, { passive: true });
+        window.addEventListener('load', scheduleNavigationIndicator);
 
         var navigationObserver = new MutationObserver(function () {
           if (!document.querySelector('nav button')) return;
           pluralizeSectionLabels();
           ensureAboutStatement();
           schedulePortfolioOrder();
-          ensureSelectedWorksSubnav();
-          ensureSelectedWorksProgress();
           scheduleNavigationIndicator();
-          scheduleSelectedWorksProgress();
           navigationObserver.disconnect();
         });
         navigationObserver.observe(document.body, { childList: true, subtree: true });
@@ -2067,25 +1653,6 @@
           });
         }
 
-        function alignSelectedWorks(section) {
-          if (!section) return;
-          var hash = window.location.hash;
-          var isProject = /^#selected-work-[1-4]$/.test(hash);
-          if (hash !== '#selected-works' && !isProject) return;
-          var target = isProject ? section.querySelector(hash) : section;
-          if (!target) return;
-          var nav = document.querySelector('nav');
-          var navHeight = nav ? nav.getBoundingClientRect().height : 72;
-          var sectionLift = isProject
-            ? -(target.id === 'selected-work-1' ? Math.min(window.innerHeight * 0.12, 96) : 28)
-            : Math.min(window.innerHeight * 0.09, 76);
-          var destination = Math.max(
-            0,
-            target.getBoundingClientRect().top + window.scrollY - navHeight + sectionLift
-          );
-          window.scrollTo({ top: destination, behavior: 'auto' });
-        }
-
         function insertSelectedWorks() {
           var root = document.getElementById('root');
           var deepscapeBlock = document.getElementById('deepscape-block');
@@ -2115,7 +1682,6 @@
 
           window.requestAnimationFrame(function () {
             window.requestAnimationFrame(function () {
-              alignSelectedWorks(selectedWorksSection);
               drawProjectNetwork(projectNetworkSection);
             });
           });
@@ -2135,13 +1701,7 @@
 
         // 兜底：页面完全加载后再执行一次
         window.addEventListener('load', function () {
-          setTimeout(function () {
-            insertSelectedWorks();
-            alignSelectedWorks(document.getElementById('selected-works'));
-          }, 100);
-        });
-        window.addEventListener('hashchange', function () {
-          alignSelectedWorks(document.getElementById('selected-works'));
+          setTimeout(insertSelectedWorks, 100);
         });
         window.addEventListener('resize', function () {
           window.cancelAnimationFrame(projectNetworkResizeFrame);
